@@ -69,7 +69,7 @@ export default class Initialization {
     }
 
     // Sanitize solution
-    this.params.solution = Util.stripHTML(decode(this.params.solution));
+    this.params.solution = Util.toPlainText(this.params.solution);
     let symbols = this.params.solution.match(charRegex());
     if (!symbols || symbols?.length < 1) {
       symbols = ['H', '5', 'P'];
